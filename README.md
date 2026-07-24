@@ -49,12 +49,11 @@ graph LR
 ## Stack technique
 
 | Couche | Technologie |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | Backend | Python 3.14, Flask |
 | Base de données | SQLite (embarquée) |
 | Frontend | Angular 21, TypeScript, RxJS |
 | Tests | pytest (backend), Jasmine (frontend) |
-| CI/CD | (à définir Phase 2) |
 
 ---
 
