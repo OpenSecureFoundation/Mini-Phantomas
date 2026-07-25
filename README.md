@@ -37,11 +37,11 @@ graph LR
 
 ### Composants
 
-| Composant | Rôle | Port |
+| Composant | Rôle | Port/ Environnement |
 | :--- | :--- | :--- |
 | `c2_server/` | Serveur C2 Flask recevant les beacons et envoyant des commandes | `5000` |
 | `phantomas-ui/` | Interface web de supervision et de contrôle | `4200` |
-| `implant.py` | Agent léger exécuté sur la cible | — |
+| `implant.py` | Code source de l'agent client (compilé via PyInstaller) | Machine virtuelle cible |
 | `serveur.py` | Point d’entrée du serveur C2 | `5000` |
 
 ---
@@ -53,6 +53,7 @@ graph LR
 | Backend | Python 3.14, Flask |
 | Base de données | SQLite (embarquée) |
 | Frontend | Angular 21, TypeScript, RxJS |
+| Compilation Implant | PyInstaller (dans une VM) |
 | Tests | pytest (backend), Jasmine (frontend) |
 
 ---
@@ -60,14 +61,21 @@ graph LR
 ## Prérequis
 
 ### Backend
+
 * Python 3.11+
 * pip
 * virtualenv (optionnel mais recommandé)
 
 ### Frontend
+
 * Node.js 18+
 * npm 9+
 * Angular CLI 21+ (`npm install -g @angular/cli`)
+
+### Environnement de Build Implant
+
+* Machine Virtuelle (Windows/Linux) isolée du réseau principal
+* Python 3.11+ avec PyInstaller (`pip install pyinstaller`)
 
 ---
 
@@ -102,6 +110,18 @@ npm install
 ng serve
 ```
 L’interface est accessible sur `http://localhost:4200`.
+
+### 4. Compilation de l'Implant (Machine Virtuelle)
+
+```powershell
+# Depuis la Machine Virtuelle de laboratoire
+pip install pyinstaller -r requirements.txt
+
+# Génération du binaire autonome (.exe)
+pyinstaller --onefile --noconsole implant.py
+```
+
+*Le binaire autonome généré dans le dossier `dist/` est prêt à être déployé sur la machine de test.*
 
 ---
 
